@@ -1,0 +1,215 @@
+c[?7l[2J[0mSeaBIOS (version rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org)
+
+
+iPXE (http://ipxe.org) 00:02.0 CA00 PCI2.10 PnP PMM+06FD1B00+06F31B00 CA00
+Press Ctrl-B to configure iPXE (PCI 00:02.0)...                                                                               
+
+
+Booting from ROM...
+iPXE (PCI 00:02.0) starting execution...ok
+iPXE initialising devices...ok
+
+
+
+[0;1miPXE 1.20.1+ (g4bd0)[0m -- Open Source Network Boot Firmware -- [0;36mhttp://ipxe.org
+[0mFeatures: DNS HTTP iSCSI TFTP AoE ELF MBOOT PXE bzImage Menu PXEXT
+
+Press Ctrl-B for the iPXE command line...                                         net0: 52:54:00:12:34:56 using virtio-net on 0000:00:02.0 (open)
+  [Link:up, TX:0 TXE:0 RX:0 RXE:0]
+Configuring (net0 52:54:00:12:34:56)... ok
+net0: 192.168.1.111/255.255.255.0 gw 192.168.1.1
+Booting from PXE menu
+PXE
+PXEBS (net0 type 128)... ok
+Next server: 192.168.1.200
+Filename: boot.ipxe
+tftp://192.168.1.200/boot.ipxe... ok
+boot.ipxe : 70 bytes [script]
+tftp://192.168.1.200/kernel... oTSC frequency: 4000 MHz
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = aarch64
+platform = aarch64-generic
+target = 
+build_mode = 
+log_level = info
+backtrace = false
+smp = 1
+
+[37m[  0.005778 axruntime:161] [32mLogging is enabled.[m
+[m[37m[  0.006380 axruntime:162] [32mPrimary CPU 0 started, arg = 0x9d120.[m
+[m[37m[  0.007145 axruntime:164] [32mFound physcial memory regions:[m
+[m[37m[  0.007856 axruntime:166] [32m  [PA:0x0, PA:0x200000) reserved (READ | WRITE | EXECUTE | RESERVED)[m
+[m[37m[  0.008916 axruntime:166] [32m  [PA:0x200000, PA:0x355000) .text (READ | EXECUTE | RESERVED)[m
+[m[37m[  0.009908 axruntime:166] [32m  [PA:0x355000, PA:0x408000) .rodata (READ | RESERVED)[m
+[m[37m[  0.010830 axruntime:166] [32m  [PA:0x408000, PA:0x418000) .data .tdata .tbss .percpu (READ | WRITE | RESERVED)[m
+[m[37m[  0.012015 axruntime:166] [32m  [PA:0x418000, PA:0x818000) boot stack (READ | WRITE | RESERVED)[m
+[m[37m[  0.013010 axruntime:166] [32m  [PA:0x818000, PA:0x81c000) .bss (READ | WRITE | RESERVED)[m
+[m[37m[  0.013945 axruntime:166] [32m  [PA:0x81c000, PA:0x7fdc000) free memory (READ | WRITE | FREE)[m
+[m[37m[  0.014926 axruntime:166] [32m  [PA:0xb0000000, PA:0xc0000000) mmio (READ | WRITE | DEVICE | RESERVED)[m
+[m[37m[  0.015981 axruntime:166] [32m  [PA:0xfe000000, PA:0xfec00000) mmio (READ | WRITE | DEVICE | RESERVED)[m
+[m[37m[  0.017023 axruntime:166] [32m  [PA:0xfec00000, PA:0xfec01000) mmio (READ | WRITE | DEVICE | RESERVED)[m
+[m[37m[  0.018072 axruntime:166] [32m  [PA:0xfed00000, PA:0xfed01000) mmio (READ | WRITE | DEVICE | RESERVED)[m
+[m[37m[  0.019125 axruntime:166] [32m  [PA:0xfee00000, PA:0xfee01000) mmio (READ | WRITE | DEVICE | RESERVED)[m
+[m[37m[  0.020171 axruntime:166] [32m  [PA:0x7000000000, PA:0x7000004000) mmio (READ | WRITE | DEVICE | RESERVED)[m
+[m[37m[  0.021252 axruntime:166] [32m  [PA:0x380000000000, PA:0x380000004000) mmio (READ | WRITE | DEVICE | RESERVED)[m
+[m[37m[  0.022370 axruntime:290] [32mInitialize global memory allocator...[m
+[m[37m[  0.023098 axruntime:291] [32m  use TLSF allocator.[m
+[m[37m[  0.023688 axruntime:201] [32mkernel aspace: [VA:0xffff800000000000, VA:0xfffffffffffff000)[m
+[m[37m[  0.024624 axmm:91] [32mInitialize virtual memory management...[m
+[m[37m[  0.025974 axruntime:213] [32mInitialize platform devices...[m
+[m[37m[  0.026653 axplat_x86_qemu_q35::apic:79] [32mInitialize Local APIC...[m
+[m[37m[  0.027405 axplat_x86_qemu_q35::apic:94] [32mUsing x2APIC.[m
+[m[37m[  0.028094 axplat_x86_qemu_q35::apic:109] [32mInitialize IO APIC...[m
+[m[37m[  0.028847 axtask::api:83] [32mInitialize scheduling...[m
+[m[37m[  0.029605 axtask::api:88] [32m  use FIFO scheduler.[m
+[m[37m[  0.030224 axdriver:173] [32mInitialize device drivers...[m
+[m[37m[  0.030898 axdriver:174] [32m  device model: static[m
+[m[37m[  0.047069 virtio_drivers::device::blk:59] [32mconfig: 0xffff8000fe006000[m
+[m[37m[  0.047916 virtio_drivers::device::blk:64] [32mfound a block device of size 32768KB[m
+[m[37m[  0.048904 axdriver::bus::pci:105] [32mregistered a new Block device at 00:03.0: "virtio-blk"[m
+[m[37m[  0.358264 axfs:42] [32mInitialize filesystems...[m
+[m[37m[  0.358853 axfs:45] [32m  use block device 0: "virtio-blk"[m
+[m[37m[  0.359530 axfs::partition:95] [32mScanning for GPT partitions...[m
+[m[37m[  0.360344 axfs::partition:112] [33mFailed to parse GPT: AxErrorKind::InvalidData[m
+[m[37m[  0.361236 axfs::partition:113] [32mTrying MBR...[m
+[m[37m[  0.361826 axfs::partition:118] [33mNo partition table found, treating whole disk as single partition[m
+[m[37m[  0.363037 axfs:72] [32mFound 1 partitions, initializing with dynamic filesystem detection[m
+[m[37m[  0.364004 axfs::root:407] [32mInitializing root filesystem with 1 partitions[m
+[m[37m[  0.364846 axfs::partition:419] [32mCreating ext4 filesystem for partition 'disk'[m
+[m[37m[  0.365727 axfs::fs::ext4fs:81] [32mGot Partition size:33554944, position:0[m
+[m[37m[  0.367086 rsext4::ext4:297] [33ms_lpf_ino is 0, lost+found not recorded in superblock[m
+[m[37m[  0.368359 rsext4::ext4:303] [32m/lost+found exists (path resolution)[m
+[m[37m[  0.369473 rsext4::ext4:423] [32mExt4 filesystem mounted[m
+[m[37m[  0.370133 rsext4::ext4:424] [32m  - block size: 4096 bytes[m
+[m[37m[  0.370814 rsext4::ext4:425] [32m  - total blocks: 8192[m
+[m[37m[  0.371458 rsext4::ext4:426] [32m  - free blocks: 1559[m
+[m[37m[  0.372093 rsext4::ext4:427] [32m  - total inodes: 8192[m
+[m[37m[  0.372736 rsext4::ext4:428] [32m  - free inodes: 8154[m
+[m[37m[  0.373746 rsext4::ext4:1042] [32mExt4 filesystem mounted[m
+[m[37m[  0.374405 axfs::root:309] [32mUsing partition 'disk' (Ext4) as root filesystem[m
+[m[37m[  0.375275 rsext4::loopfile:190] [32mDirectory inode size: 4096 bytes, blocks used: 1[m
+[m[37m[  0.376198 rsext4::loopfile:197] [32mScan dir block idx 0 phys 6[m
+[m[37m[  0.377472 axruntime:256] [32mInitialize interrupt handlers...[m
+[m[37m[  0.378188 axruntime:268] [32mPrimary CPU 0 init OK.[m
+[m
+
+       d8888            888     888  d8b
+      d88888            888     888  Y8P
+     d88P888            888     888
+    d88P 888  888  888  Y88b   d88P  888  .d8888b    .d88b.   888d888
+   d88P  888  `Y8bd8P'   Y88b d88P   888  88K       d88""88b  888P"
+  d88P   888    X88K      Y88o88P    888  "Y8888b.  888  888  888
+ d8888888888  .d8""8b.     Y888P     888       X88  Y88..88P  888
+d88P     888  888  888      Y8P      888   88888P'   "Y88P"   888
+
+
+by AxVisor Team
+
+[37m[  0.383303 0:2 axvisor:45] [32mStarting virtualization...[m
+[m[37m[  0.383975 0:2 axvisor:46] [32mHardware support: true[m
+[m[37m[  0.384619 0:2 axvisor::hal:130] [32mEnabling hardware virtualization support on all cores...[m
+[m[37m[  0.385620 0:2 axvisor::hal:165] [32mWaiting for all cores to enable hardware virtualization...[m
+[m[37m[  0.386637 0:4 axvisor::hal:138] [32mCore 0 is initializing hardware virtualization support...[m
+[m[37m[  0.387637 0:4 axvisor::hal:145] [32mEnabling hardware virtualization support on core 0[m
+[m[37m[  0.388589 0:4 axvisor::vmm::timer:124] [32mIniting HV Timer...[m
+[m[37m[  0.389329 0:4 x86_vcpu::vmx::percpu:131] [32m[AxVM] succeeded to turn on VMX.[m
+[m[37m[  0.390192 0:4 axvisor::hal:159] [32mHardware virtualization support enabled on core 0[m
+[m[37m[  0.391133 0:2 axvisor::hal:173] [32mAll cores have enabled hardware virtualization support.[m
+[m[37m[  0.392146 0:2 axvisor::vmm:57] [32mInitializing VMM...[m
+[m[37m[  0.392978 0:2 axvisor::vmm::config::config:58] [32mNOT find dir: /guest/vm_default in filesystem[m
+[m[37m[  0.394009 0:2 axvisor::vmm::config:158] [32mUsing static VM configs.[m
+[m[37m[  0.394867 0:2 axvisor::vmm::config:194] [32mCreating VM[1] "nimbos"[m
+[m[37m[  0.395650 0:2 axvm::vm:174] [32mVM created: id=1[m
+[m[37m[  0.397884 0:2 axvisor::vmm::config:212] [32mVM[1] created success, loading images...[m
+[m[37m[  0.398843 0:2 axvisor::vmm::images:79] [32mLoading VM[1] images into memory region: gpa=GPA:0x0, hva=VA:0xffff800000c00000, size=16 MiB[m
+[m[37m[  0.400259 0:2 axvisor::vmm::images:107] [32mLoading VM[1] images from memory[m
+[m[37m[  0.401303 0:2 axvisor::vmm::images:128] [32mdtb_load_gpa not provided[m
+[m[37m[  0.402103 0:2 axvm::vm:192] [32mdtb_load_gpa: None[m
+[m[37m[  0.402743 0:2 x86_vcpu::vmx::vcpu:234] [32m[HV] created VmxVcpu(vmcs: PA:0xa5b000)[m
+[m[37m[  0.403734 0:2 axvm::vm:367] [32mVM setup: id=1[m
+[m[37m[  0.404308 0:2 axvisor::vmm:62] [32mSetting up vcpus...[m
+[m[37m[  0.404962 0:2 axvisor::vmm::vcpus:355] [32mInitializing VM[1]'s 1 vcpus[m
+[m[37m[  0.405784 0:2 axvisor::vmm::vcpus:404] [32mSpawning task for VM[1] VCpu[0][m
+[m[37m[  0.406640 0:2 axvisor::vmm::vcpus:419] [32mVCpu task Task(5, "VM[1]-VCpu[0]") created cpumask: [0, ][m
+[m[37m[  0.407712 0:2 axvisor::vmm:70] [32mVMM starting, booting VMs...[m
+[m[37m[  0.408440 0:2 axvm::vm:450] [32mBooting VM[1][m
+[m[37m[  0.409004 0:2 axvisor::vmm:76] [32mVM[1] boot success[m
+[m[37m[  0.409650 0:2 axvisor::vmm:87] [32ma VM exited, current running VM count: 1[m
+[m[37m[  0.410490 0:2 axvisor::vmm:87] [32ma VM exited, current running VM count: 1[m
+[m[37m[  0.411336 0:5 axvisor::vmm::vcpus:442] [32mVM[1] boot delay: 0s[m
+[m[37m[  0.412064 0:5 axvisor::vmm::vcpus:445] [32mVM[1] VCpu[0] waiting for running[m
+[m[37m[  0.412913 0:5 axvisor::vmm::vcpus:448] [32mVM[1] VCpu[0] running...[m
+[m
+NN   NN  iii               bb        OOOOO    SSSSS
+NNN  NN       mm mm mmmm   bb       OO   OO  SS
+NN N NN  iii  mmm  mm  mm  bbbbbb   OO   OO   SSSSS
+NN  NNN  iii  mmm  mm  mm  bb   bb  OO   OO       SS
+NN   NN  iii  mmm  mm  mm  bbbbbb    OOOO0    SSSSS
+              ___    ____    ___    ___
+             |__ \  / __ \  |__ \  |__ \
+             __/ / / / / /  __/ /  __/ /
+            / __/ / /_/ /  / __/  / __/
+           /____/ \____/  /____/ /____/
+
+arch = x86_64
+platform = pc
+build_mode = release
+log_level = warn
+
+Initializing kernel heap at: [0xffffff8000291d00, 0xffffff8000691d00)
+Initializing IDT...
+Loading GDT for CPU 0...
+Initializing frame allocator at: [PA:0x692000, PA:0x8000000)
+Mapping .text: [0xffffff8000200000, 0xffffff800021a000)
+Mapping .rodata: [0xffffff800021a000, 0xffffff8000220000)
+Mapping .data: [0xffffff8000220000, 0xffffff800028d000)
+Mapping .bss: [0xffffff8000291000, 0xffffff8000692000)
+Mapping boot stack: [0xffffff800028d000, 0xffffff8000291000)
+Mapping physical memory: [0xffffff8000692000, 0xffffff8008000000)
+Mapping MMIO: [0xffffff80fec00000, 0xffffff80fec01000)
+Mapping MMIO: [0xffffff80fed00000, 0xffffff80fed01000)
+Mapping MMIO: [0xffffff80fee00000, 0xffffff80fee01000)
+Initializing drivers...
+Initializing Local APIC...
+[37m[  0.427091 0:5 x86_vlapic::timer:249] [33m`stop_timer` called when timer is not started, bad operation tolerated[m
+[mInitializing HPET...
+HPET: 100.000000 MHz, 64-bit, 3 timers
+[37m[  0.429137 0:5 x86_vcpu::vmx::vcpu:1152] [33mhandle_cpuid: Failed to get TSC frequency by CPUID, default to 3000 MHz[m
+[mGot TSC frequency by CPUID: 3000 MHz
+Calibrated LAPIC frequency: 2903.960 MHz
+Initializing task manager...
+/**** APPS ****
+cyclictest
+exit
+fantastic_text
+forktest
+forktest2
+forktest_simple
+forktest_simple_c
+forktree
+hello_c
+hello_world
+matrix
+poweroff
+sleep
+sleep_simple
+stack_overflow
+thread_simple
+user_shell
+usertests
+yield
+**************/
+Running tasks...
+test kernel task: pid = TaskId(2), arg = 0xdead
+test kernel task: pid = TaskId(3), arg = 0xbeef
+Rust user shell
+>> 
