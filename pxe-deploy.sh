@@ -43,7 +43,9 @@ AxVisor PXE 自动化部署脚本
     -s, --start        启动PXE服务
     -t, --test         使用QEMU测试PXE启动
     -c, --clean        清理PXE环境
+    -f, --force        强制清理（包括TFTP目录）
     -h, --help         显示此帮助信息
+    --status           显示PXE环境状态
     --kernel FILE      指定内核文件路径 (默认: ./axvisor)
     --rootfs FILE      指定rootfs镜像路径 (默认: ./rootfs.img)
     --network NET      指定网段 (默认: 192.168.1.0/24)
@@ -52,7 +54,9 @@ AxVisor PXE 自动化部署脚本
 示例:
     $0 --install                    # 完整安装
     $0 --test                       # 测试PXE启动
-    $0 --clean                      # 清理环境
+    $0 --clean                      # 清理环境（保留TFTP文件）
+    $0 --clean --force              # 完全清理（包括TFTP文件）
+    $0 --status                     # 查看状态
 
 EOF
     exit 0
@@ -178,8 +182,10 @@ create_tap_interface() {
     # 检查tap0是否已存在
     if ip link show tap0 &> /dev/null; then
         log_warn "tap0 接口已存在，删除旧接口..."
-        ip link set tap0 down
-        ip tuntap del dev tap0 mode tap
+        ip link set tap0 down 2>/dev/null || true
+        sleep 0.5
+        ip tuntap del dev tap0 mode tap 2>/dev/null || true
+        sleep 0.5
     fi
     
     # 创建tap接口
@@ -353,18 +359,27 @@ clean_environment() {
     
     # 删除tap接口
     if ip link show tap0 &> /dev/null; then
-        ip link set tap0 down
-        ip tuntap del dev tap0 mode tap
+        ip link set tap0 down 2>/dev/null || true
+        ip tuntap del dev tap0 mode tap 2>/dev/null || true
     fi
     
     # 删除配置文件
     rm -f /etc/dnsmasq.d/pxe.conf
     
-    # 可选：删除TFTP文件
-    read -p "是否删除 TFTP 目录 (/var/lib/tftpboot)? [y/N]: " -n 1 -r
-    echo
-    if [[ $REPLY =~ ^[Yy]$ ]]; then
+    # 根据参数决定是否删除TFTP文件
+    if [ "$FORCE_CLEAN" = true ]; then
+        log_info "强制删除 TFTP 目录..."
         rm -rf /var/lib/tftpboot
+    elif [ -t 0 ]; then
+        # 交互模式，询问用户
+        read -p "是否删除 TFTP 目录 (/var/lib/tftpboot)? [y/N]: " -n 1 -r
+        echo
+        if [[ $REPLY =~ ^[Yy]$ ]]; then
+            rm -rf /var/lib/tftpboot
+        fi
+    else
+        # 非交互模式，保留TFTP文件
+        log_info "保留 TFTP 目录 (/var/lib/tftpboot)"
     fi
     
     log_success "环境清理完成"
@@ -425,6 +440,7 @@ main() {
     USER_NETWORK=""
     USER_TAP_IP=""
     ACTION=""
+    FORCE_CLEAN=false
     
     # 解析命令行参数
     while [[ $# -gt 0 ]]; do
@@ -443,6 +459,10 @@ main() {
                 ;;
             -c|--clean)
                 ACTION="clean"
+                shift
+                ;;
+            -f|--force)
+                FORCE_CLEAN=true
                 shift
                 ;;
             --status)
